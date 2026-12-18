@@ -1,0 +1,13 @@
+import unittest
+from src.main.java.com.example.grocery.ocr.OcrProcessor import OcrProcessor
+from src.main.java.com.example.grocery.barcode.BarcodeManager import BarcodeManager
+from src.main.java.com.example.grocery.expiry.ExpiryEngine import ExpiryEngine
+from src.main.java.com.example.grocery.forecasting.ForecastingService import ForecastingService
+
+if __name__ == '__main__':
+    suite = unittest.TestSuite()
+    suite.addTest(unittest.TestLoader().loadTestsFromTestCase(OcrProcessorTest))
+    suite.addTest(unittest.TestLoader().loadTestsFromTestCase(BarcodeManagerTest))
+    suite.addTest(unittest.TestLoader().loadTestsFromTestCase(ExpiryEngineTest))
+    suite.addTest(unittest.TestLoader().loadTestsFromTestCase(ForecastingServiceTest))
+    unittest.TextTestRunner(verbosity=2).run(suite)
